@@ -1,12 +1,14 @@
-![Ryuga’s forest cabin at dusk](assets/cabin.png)
+![RYUGA. A forest wolf above the pines at sunset](assets/forest-wolf.jpg)
 
-<p align="center"><strong>☾ Ryuga’s save point</strong><br>Making little games on an old PC.</p>
+## About me
 
-**Toolkit**　`Lua`　`Python`　`Roblox Studio`
+I build games in Roblox Studio and experiment with Python.
 
-<details>
-<summary>Peek inside my setup</summary>
+## Currently exploring
 
-Intel Core 2 Duo E8400 · 4 GB RAM
+![Python](https://img.shields.io/badge/Python-242922?style=flat-square&logo=python&logoColor=E7BE70) ![Lua](https://img.shields.io/badge/Lua-242922?style=flat-square&logo=lua&logoColor=DEDAC8) ![Web](https://img.shields.io/badge/Web-242922?style=flat-square&logo=html5&logoColor=DDA55F)
 
-</details>
+## Build notes
+
+🌱 **Minecraft gardens** · World building  
+🐍 **Snake in Python** · Game logic
