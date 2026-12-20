@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" role="img" aria-label="RYUGA 1701 — Build. Learn. Repeat.">
+ <defs>
+   <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090912"/><stop offset=".58" stop-color="#1a102d"/><stop offset="1" stop-color="#120b19"/></linearGradient>
+   <linearGradient id="accent"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#f43f5e"/></linearGradient>
+   <radialGradient id="halo"><stop stop-color="#7c3aed" stop-opacity=".4"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+   <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#aa92d7" opacity=".10" fill="none"/></pattern>
+ </defs>
+ <rect width="1200" height="350" rx="22" fill="url(#bg)"/>
+ <rect x="1" y="1" width="1198" height="348" rx="21" fill="url(#grid)" stroke="#6d4eb1" stroke-opacity=".48"/>
+ <circle cx="985" cy="170" r="190" fill="url(#halo)"/>
+ <g transform="translate(975 174)" fill="none" stroke="#ae88fa">
+   <circle r="138" stroke-dasharray="1 12" opacity=".55"/>
+   <circle r="111" stroke-dasharray="60 12 8 12" opacity=".7" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="45s" repeatCount="indefinite"/></circle>
+   <circle r="92" opacity=".22"/>
+ </g>
+ <!-- Original geometric dragon insignia -->
+ <g transform="translate(975 174)">
+   <path d="M-75 -64 -35 -48 -19 -89 5 -55 42 -75 32 -42 76 -15 96 20 50 14 29 33 51 56 12 51 -10 81 -39 48 -63 53 -48 16 -84 -3 -59 -17Z" fill="#15112b" stroke="url(#accent)" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M-48 16 -18 4 13 19 50 14 32 -8 5 -15 -19 -43 -35 -17 -59 -17M13 19 -10 81M-18 4 -39 48M29 33 12 51" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linejoin="round" opacity=".85"/>
+   <path d="M8 -11 37 -3 17 3Z" fill="#fb7185"><animate attributeName="opacity" values="1;.35;1" dur="3s" repeatCount="indefinite"/></path>
+ </g>
+ <g font-family="Arial, Helvetica, sans-serif">
+   <text x="74" y="100" font-size="18" letter-spacing="7" fill="#c4b5fd">THE LEGEND</text>
+   <text x="67" y="198" font-size="104" font-weight="800" letter-spacing="2" fill="#f4f0ff">RYUGA<tspan fill="#a78bfa">.</tspan></text>
+   <rect x="76" y="222" width="124" height="5" rx="2.5" fill="url(#accent)"/>
+   <text x="76" y="270" font-size="24" letter-spacing="2" fill="#bdb2d5">BUILD. LEARN. REPEAT.</text>
+   <text x="77" y="310" font-family="monospace" font-size="15" fill="#a78bfa">@RYUGA-1701</text>
+ </g>
+ <path d="M24 62V24H62 M1138 326H1176V288" stroke="#f43f5e" stroke-width="3" fill="none" opacity=".75"/>
+</svg>
