@@ -1,4 +1,4 @@
-![RYUGA. A forest wolf above the pines at sunset](assets/forest-wolf.jpg)
+![RYUGA. A forest wolf above the pines at sunset](assets/forest-wolf-fireflies.gif)
 
 ## About me
 
