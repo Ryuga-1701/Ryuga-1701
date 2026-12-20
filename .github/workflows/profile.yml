@@ -1,0 +1,67 @@
+name: Update profile visuals
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-visuals
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?palette=github-dark&color_snake=%23c084fc&color_dots=%23201b2c,%234c1d95,%237c3aed,%23a855f7,%23fb7185
+            dist/snake-light.svg?palette=github-light&color_snake=%237c3aed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate public stats
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          from xml.sax.saxutils import escape
+          owner = os.environ["GH_OWNER"]
+          request = urllib.request.Request(
+              "https://api.github.com/users/" + owner,
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                       "Accept": "application/vnd.github+json",
+                       "User-Agent": "profile-visuals"})
+          with urllib.request.urlopen(request, timeout=25) as response:
+              user = json.load(response)
+          labels = [("PUBLIC REPOSITORIES", user["public_repos"]),
+                    ("FOLLOWERS", user["followers"]),
+                    ("FOLLOWING", user["following"])]
+          parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 175" role="img"><title>Public GitHub statistics</title><rect x="1" y="1" width="898" height="173" rx="15" fill="#100d1b" stroke="#60478b"/>']
+          for i, (label, value) in enumerate(labels):
+              x = 150 + i*300
+              parts.append(f'<text x="{x}" y="53" text-anchor="middle" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.5">{escape(label)}</text><text x="{x}" y="122" text-anchor="middle" fill="#f5f0ff" font-family="Arial,sans-serif" font-size="48" font-weight="700">{int(value)}</text>')
+              if i < 2:
+                  parts.append(f'<path d="M{x+150} 36V140" stroke="#45365d"/>')
+          parts.append('</svg>')
+          Path("dist").mkdir(exist_ok=True)
+          Path("dist/stats.svg").write_text("".join(parts), encoding="utf-8")
+          PY
+
+      - name: Publish only generated images to output branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: output
+          publish_dir: ./dist
+          force_orphan: true
+          enable_jekyll: true
