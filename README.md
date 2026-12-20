@@ -1,7 +1,7 @@
-![Ryuga — afternoon light over a forest stream](assets/forest.png)
+![Ryuga’s woodland cabin at dusk, with fireflies and a glowing computer by the window](assets/cabin.png)
 
-Hey, I’m **Ryuga**. I like making little games and finding out what an old PC can still do.
+<p align="center"><i>Somewhere between a Minecraft build and one more line of Lua.</i></p>
 
-Some days that means putting a game idea together in Roblox Studio. Other days it’s building a garden in Minecraft or getting a snake to turn the right way in Python.
+### On my desk
 
-Lately I’ve been learning Lua through Roblox and trying out HTML, CSS, and JavaScript for the web.
+I’m Ryuga. I make little games in Roblox Studio, tinker with Python, and see how far I can push an old PC. When I open Minecraft for “just a minute,” I usually end up planting a whole garden.
